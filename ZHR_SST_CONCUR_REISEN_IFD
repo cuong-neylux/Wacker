@@ -480,8 +480,8 @@ FORM process_data .
 * 4) Logged destinations without a partner -> removed in Concur
       LOOP AT lt_cur ASSIGNING <ls_cur> WHERE matched = abap_false.
         ls_log = <ls_cur>-log.
+        ls_log-tw_status = 'CANCEL'.
         MOVE-CORRESPONDING EXACT ls_log TO ls_aus_d.
-        ls_aus_d-tw_status = 'CANCEL'.
         ls_log-vp_date   = ls_a1_hist-date_from.
         ls_log-vp_time   = ls_a1_hist-time_from.
         ls_log-vp_action = 'DELETE'.
@@ -509,10 +509,8 @@ FORM process_data .
 * Read from log table
         CLEAR: ls_log.
         LOOP AT gt_a1_2 INTO ls_log WHERE a1mnr = ls_a1_hist-a1mnr AND vp_action <> 'DELETE'.
+          ls_log-tw_status = 'CANCEL'.
           MOVE-CORRESPONDING EXACT ls_log TO ls_aus_d.
-          ls_aus_d-tw_status = 'CANCEL'.
-
-
           ls_log-a1mnr = ls_a1_hist-a1mnr.
           ls_log-vp_date = ls_a1_hist_delete-date_from.
           ls_log-vp_time = ls_a1_hist_delete-time_from.
